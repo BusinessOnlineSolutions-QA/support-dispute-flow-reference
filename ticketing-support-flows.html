@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support & Dispute Flow — Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10.6.1/dist/mermaid.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --ink:#1a1c23;
+  --ink-2:#3d4050;
+  --ink-3:#6b6e80;
+  --ink-4:#9b9eae;
+  --bg:#f7f8fa;
+  --white:#ffffff;
+  --surface:#f0f2f5;
+  --border:#e2e5ec;
+  --border-2:#cdd1da;
+  --blue:#2756d4;
+  --blue-soft:#eef2fc;
+  --blue-mid:#d3dff8;
+  --green:#0d7c52;
+  --green-soft:#e8f7f1;
+  --green-mid:#b8e8d5;
+  --amber:#a8600a;
+  --amber-soft:#fdf3e4;
+  --amber-mid:#f5d8a0;
+  --red:#b91c1c;
+  --red-soft:#fef2f2;
+  --red-mid:#fecaca;
+  --purple:#5b35c4;
+  --purple-soft:#f1eeff;
+  --purple-mid:#d4c8f8;
+  --font:'Sora',system-ui,sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --r:8px;
+  --r-lg:14px;
+  --shadow:0 1px 3px rgba(0,0,0,0.06),0 2px 8px rgba(0,0,0,0.04);
+  --shadow-md:0 4px 16px rgba(0,0,0,0.08),0 1px 4px rgba(0,0,0,0.05);
+}
+
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.65;font-size:14px;min-height:100vh;}
+
+/* ── TOPBAR ── */
+.topbar{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;height:52px;
+  position:sticky;top:0;z-index:200;
+  box-shadow:var(--shadow);
+}
+.topbar-brand{
+  display:flex;align-items:center;gap:10px;
+  margin: auto;
+  font-size:13px;font-weight:700;color:var(--ink);letter-spacing:-0.02em;
+}
+
+/* ── TAB NAV ── */
+.tab-nav{
+  display:flex;gap:2px;
+  background:var(--white);
+  border-bottom:2px solid var(--border);
+  padding:0 2rem;
+  overflow-x:auto;
+}
+.tab-btn{
+  padding:0 20px;height:44px;
+  font-size:12.5px;font-weight:600;color:var(--ink-3);
+  background:none;border:none;cursor:pointer;
+  border-bottom:2px solid transparent;margin-bottom:-2px;
+  white-space:nowrap;transition:all 0.18s;
+  font-family:var(--font);
+}
+.tab-btn:hover{color:var(--blue);}
+.tab-btn.active{color:var(--blue);border-bottom-color:var(--blue);}
+
+/* ── CONTENT ── */
+.content{padding:2rem;max-width:1200px;margin:0 auto;}
+
+/* ── CARDS ── */
+.card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--r-lg);
+  box-shadow:var(--shadow);
+  overflow:hidden;margin-bottom:1.25rem;
+}
+.card-header{
+  padding:1rem 1.25rem 0.75rem;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;
+}
+.card-header h2{font-size:13.5px;font-weight:700;color:var(--ink);letter-spacing:-0.01em;}
+.card-body{padding:1.25rem;}
+.card-icon{
+  width:28px;height:28px;border-radius:7px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:13px;
+}
+
+/* ── SECTION HEAD ── */
+.section-intro{
+  display:flex;align-items:flex-start;gap:1rem;
+  padding:1.25rem 1.25rem 1rem;
+  border-bottom:1px solid var(--border);
+  background:var(--surface);
+}
+.section-intro-icon{
+  width:36px;height:36px;border-radius:10px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:16px;margin-top:2px;
+}
+.section-intro h2{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.section-intro p{font-size:12.5px;color:var(--ink-3);line-height:1.6;}
+
+/* ── FLOW PHASES ── */
+.phases{display:flex;gap:0;margin-bottom:1.25rem;overflow-x:auto;}
+.phase{
+  flex:1;min-width:140px;
+  background:var(--white);border:1px solid var(--border);
+  border-right:none;padding:1rem;
+  position:relative;
+}
+.phase:first-child{border-radius:var(--r) 0 0 var(--r);}
+.phase:last-child{border-right:1px solid var(--border);border-radius:0 var(--r) var(--r) 0;}
+.phase-num{
+  font-size:10px;font-weight:700;letter-spacing:0.06em;
+  text-transform:uppercase;color:var(--ink-4);margin-bottom:6px;
+}
+.phase h4{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.phase p{font-size:11.5px;color:var(--ink-3);line-height:1.5;}
+.phase-arrow{
+  position:absolute;right:-14px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;background:var(--white);
+  border:1px solid var(--border);border-radius:50%;z-index:2;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:var(--ink-4);
+}
+.phase-tag{
+  display:inline-block;margin-top:6px;
+  font-size:10px;font-weight:600;padding:2px 7px;border-radius:100px;
+}
+
+/* ── FLOW STEPS ── */
+.steps{display:flex;flex-direction:column;gap:0;}
+.step{display:flex;gap:12px;padding:10px 0;}
+.step:not(:last-child){border-bottom:1px solid var(--border);}
+.step-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0;padding-top:2px;}
+.step-num{
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;flex-shrink:0;
+  border:2px solid currentColor;
+}
+.step-line{width:1px;flex:1;margin-top:3px;background:var(--border);min-height:12px;}
+.step:last-child .step-line{display:none;}
+.step-body{flex:1;padding-top:2px;}
+.step-body h4{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.step-body p{font-size:12px;color:var(--ink-3);}
+.step-body .who{
+  display:inline-block;font-size:10px;font-weight:700;
+  padding:1px 7px;border-radius:100px;margin-bottom:4px;
+  letter-spacing:0.03em;
+}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;}
+.tbl th{
+  padding:8px 12px;text-align:left;
+  background:var(--surface);
+  font-size:10.5px;font-weight:700;color:var(--ink-3);
+  letter-spacing:0.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.tbl td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--ink-2);vertical-align:top;}
+.tbl td:first-child{color:var(--ink);font-weight:600;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--surface);}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;padding:2px 9px;border-radius:100px;white-space:nowrap;}
+.badge-blue{background:var(--blue-soft);color:var(--blue);}
+.badge-green{background:var(--green-soft);color:var(--green);}
+.badge-amber{background:var(--amber-soft);color:var(--amber);}
+.badge-red{background:var(--red-soft);color:var(--red);}
+.badge-purple{background:var(--purple-soft);color:var(--purple);}
+.badge-gray{background:var(--surface);color:var(--ink-3);}
+
+/* ── ROLE CHIPS ── */
+.chip-admin{background:var(--blue-soft);color:var(--blue);}
+.chip-retailer{background:var(--green-soft);color:var(--green);}
+.chip-employee{background:var(--amber-soft);color:var(--amber);}
+.chip-system{background:var(--purple-soft);color:var(--purple);}
+
+/* ── CALLOUTS ── */
+.callout{display:flex;gap:10px;padding:10px 14px;border-radius:var(--r);margin:10px 0;font-size:12.5px;line-height:1.6;}
+.callout-icon{font-size:14px;flex-shrink:0;margin-top:1px;}
+.callout-info{background:var(--blue-soft);border:1px solid var(--blue-mid);color:var(--blue);}
+.callout-warn{background:var(--amber-soft);border:1px solid var(--amber-mid);color:var(--amber);}
+.callout-ok{background:var(--green-soft);border:1px solid var(--green-mid);color:var(--green);}
+.callout-danger{background:var(--red-soft);border:1px solid var(--red-mid);color:var(--red);}
+
+/* ── GRID ── */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-bottom:1rem;}
+
+/* ── MINI STAT ── */
+.mini-stat{
+  background:var(--white);border:1px solid var(--border);border-radius:var(--r);
+  padding:1rem;box-shadow:var(--shadow);
+}
+.mini-stat-label{font-size:10.5px;font-weight:700;color:var(--ink-4);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:4px;}
+.mini-stat-val{font-size:1.3rem;font-weight:700;line-height:1;}
+.mini-stat-sub{font-size:11px;color:var(--ink-3);margin-top:4px;}
+
+/* ── DIAGRAM CONTAINER ── */
+.diagram-wrap{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  overflow:hidden;
+  position:relative;
+}
+.diagram-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;background:var(--white);border-bottom:1px solid var(--border);
+}
+.diagram-title{font-size:11.5px;font-weight:700;color:var(--ink-3);}
+.diagram-btns{display:flex;gap:6px;}
+.dbtn{
+  padding:4px 10px;border-radius:5px;border:1px solid var(--border-2);
+  background:var(--white);color:var(--ink-2);
+  font-size:11px;font-weight:600;cursor:pointer;
+  font-family:var(--font);transition:all 0.15s;
+}
+.dbtn:hover{background:var(--blue);color:#fff;border-color:var(--blue);}
+.diagram-scroll{
+  overflow:auto;padding:1.5rem;min-height:300px;max-height:600px;
+  cursor:grab;
+}
+.diagram-scroll:active{cursor:grabbing;}
+.mermaid-out{display:inline-block;transform-origin:0 0; width: 100%;}
+.mermaid{display:flex;}
+.zoom-label{font-size:10px;color:var(--ink-4);font-weight:600;padding:2px 8px;}
+
+/* ── FULLSCREEN ── */
+#fs-overlay{
+  display:none;position:fixed;inset:0;background:#fff;z-index:9999;
+  flex-direction:column;
+}
+#fs-overlay.show{display:flex;}
+.fs-toolbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 1.5rem;background:var(--white);border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.fs-title{font-size:13px;font-weight:700;color:var(--ink);}
+.fs-scroll{flex:1;overflow:auto;padding:2rem;background:var(--surface);cursor:grab;}
+.fs-scroll:active{cursor:grabbing;}
+#fs-output{display:flex;transform-origin:0 0;width: 100%;}
+.fs-btns{display:flex;gap:6px;}
+
+/* ── PATH SPLIT ── */
+.path-split{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.path-box{
+  border-radius:var(--r);padding:1rem;
+  border:1.5px solid var(--border);
+}
+.path-box h4{font-size:12.5px;font-weight:700;margin-bottom:6px;display:flex;align-items:center;gap:6px;}
+.path-box p{font-size:12px;color:var(--ink-3);line-height:1.5;}
+
+/* ── STATUS LIFECYCLE ── */
+.status-strip{display:flex;gap:0;margin-bottom:1rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--border);}
+.status-stage{flex:1;padding:10px 12px;background:var(--white);border-right:1px solid var(--border);text-align:center;}
+.status-stage:last-child{border-right:none;}
+.status-stage .s-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--ink-4);margin-bottom:4px;}
+.status-stage h5{font-size:12px;font-weight:700;color:var(--ink);}
+.status-stage p{font-size:11px;color:var(--ink-3);line-height:1.4;margin-top:3px;}
+.status-stage .s-arrow{
+  display:flex;align-items:center;justify-content:center;
+  margin-top:6px;font-size:14px;color:var(--ink-4);
+}
+
+/* ── MODULE LINK ── */
+.mod-link{
+  display:inline-flex;align-items:center;gap:5px;
+  font-family:var(--mono);font-size:11px;
+  background:var(--surface);color:var(--blue);
+  padding:2px 8px;border-radius:5px;
+  border:1px solid var(--border-2);font-weight:500;
+}
+.mod-link::before{content:'›';font-family:var(--font);}
+
+/* ── LEGEND ── */
+.legend{display:flex;flex-wrap:wrap;gap:12px;padding:10px 12px;background:var(--surface);border-radius:var(--r);margin-bottom:1rem;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3);}
+.l-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+
+/* ── PANEL TOGGLE ── */
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* ── OUTCOMES GRID ── */
+.outcomes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.outcome{
+  border-radius:var(--r);padding:1rem;border:1px solid var(--border);
+  background:var(--white);
+}
+.outcome h4{font-size:12.5px;font-weight:700;margin-bottom:6px;}
+.outcome p{font-size:12px;color:var(--ink-3);line-height:1.5;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:860px){
+  .grid-2,.grid-3,.path-split,.outcomes{grid-template-columns:1fr;}
+  .phases{flex-wrap:wrap;}
+  .phase{min-width:100%;border-right:1px solid var(--border);border-bottom:none;border-radius:0;}
+  .phase:first-child{border-radius:var(--r) var(--r) 0 0;}
+  .phase:last-child{border-radius:0 0 var(--r) var(--r);}
+  .phase-arrow{display:none;}
+  .status-strip{flex-direction:column;}
+  .status-stage{border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-brand">
+    Ticketing System Support & Dispute — Internal Flow Reference
+  </div>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('overview')">System Overview</button>
+  <button class="tab-btn" onclick="showTab('retailer-ticket')">Retailer: Ticket Raise</button>
+  <button class="tab-btn" onclick="showTab('admin-flow')">Admin: Assignment & Chat</button>
+  <button class="tab-btn" onclick="showTab('employee-flow')">Employee: Resolution</button>
+  <button class="tab-btn" onclick="showTab('dispute-tx')">Transaction Dispute</button>
+  <button class="tab-btn" onclick="showTab('dispute-cancel')">Travel Cancellation</button>
+  <button class="tab-btn" onclick="showTab('full-diagram')">Full Flow Diagram</button>
+</div>
+
+<!-- ═══════════ TAB 1: OVERVIEW ═══════════ -->
+<div class="tab-panel active" id="tab-overview">
+<div class="content">
+
+  <!-- stat row -->
+  <div class="grid-auto" style="margin-bottom:1.25rem;">
+    <div class="mini-stat">
+      <div class="mini-stat-label">Roles Involved</div>
+      <div class="mini-stat-val" style="color:var(--blue)">3</div>
+      <div class="mini-stat-sub">Retailer · Admin · Employee</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-label">Ticket Statuses</div>
+      <div class="mini-stat-val" style="color:var(--amber)">4</div>
+      <div class="mini-stat-sub">Open · In Progress · Dispute · Closed</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-label">Dispute Types</div>
+      <div class="mini-stat-val" style="color:var(--red)">2</div>
+      <div class="mini-stat-sub">Transaction · Travel Cancellation</div>
+    </div>
+    <div class="mini-stat">
+      <div class="mini-stat-label">Process Phases</div>
+      <div class="mini-stat-val" style="color:var(--green)">5</div>
+      <div class="mini-stat-sub">Raise → Assign → Investigate → Dispute → Close</div>
+    </div>
+  </div>
+
+  <!-- phases strip -->
+  <div class="phases">
+    <div class="phase">
+      <div class="phase-num">Phase 1</div>
+      <h4>Transaction Verified</h4>
+      <p>Retailer checks transaction status in Report. Only SUCCESSFUL transactions allow a ticket.</p>
+      <span class="phase-tag badge-green badge">Retailer</span>
+      <div class="phase-arrow">›</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">Phase 2</div>
+      <h4>Ticket Raised</h4>
+      <p>Retailer fills subject, description, attachments. System auto-creates ticket with unique ID.</p>
+      <span class="phase-tag badge-green badge">Retailer</span>
+      <div class="phase-arrow">›</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">Phase 3</div>
+      <h4>Admin Assigns</h4>
+      <p>Admin assigns ticket to an employee with priority. Admin bridges all communication.</p>
+      <span class="phase-tag badge-blue badge">Admin</span>
+      <div class="phase-arrow">›</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">Phase 4</div>
+      <h4>Employee Investigates</h4>
+      <p>Employee reviews full transaction + ticket details, resolves or marks for dispute.</p>
+      <span class="phase-tag badge-amber badge">Employee</span>
+      <div class="phase-arrow">›</div>
+    </div>
+    <div class="phase">
+      <div class="phase-num">Phase 5</div>
+      <h4>Closed / Refunded</h4>
+      <p>Admin closes the ticket or approves/rejects dispute refund. Final record stored.</p>
+      <span class="phase-tag badge-blue badge">Admin</span>
+    </div>
+  </div>
+
+  <!-- main system overview diagram -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--blue-soft);color:var(--blue);">⬡</div>
+      <h2>End-to-End System Overview</h2>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="diagram-wrap">
+        <div class="diagram-toolbar">
+          <span class="diagram-title">Complete ticket lifecycle — all roles</span>
+          <div class="diagram-btns">
+            <span class="zoom-label" id="zl-ov">100%</span>
+            <button class="dbtn" onclick="dZoom('ov',-0.2)">−</button>
+            <button class="dbtn" onclick="dZoom('ov',0.2)">+</button>
+            <button class="dbtn" onclick="dReset('ov')">Reset</button>
+            <button class="dbtn" onclick="dFS('ov','Complete Ticket & Dispute Lifecycle')">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" id="dscroll-ov">
+          <div class="mermaid-out" id="dout-ov">
+            <div class="mermaid" id="mmd-ov">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Communication rule -->
+  <div class="callout callout-info">
+    <span class="callout-icon">ℹ</span>
+    <div><strong>Core communication rule:</strong> Retailer and Employee cannot chat directly. Admin acts as the bridge — collecting updates from the retailer and passing findings to the employee, and vice versa. Every message is part of the permanent audit trail.</div>
+  </div>
+
+  <!-- status reference -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--amber-soft);color:var(--amber);">◎</div>
+      <h2>Ticket Status Reference</h2>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="status-strip">
+        <div class="status-stage">
+          <div class="s-label">Status 1</div>
+          <span class="badge badge-blue">OPEN</span>
+          <p>Ticket created. Awaiting admin assignment. Retailer ↔ Admin can chat.</p>
+        </div>
+        <div class="status-stage">
+          <div class="s-label">Status 2</div>
+          <span class="badge badge-amber">IN PROGRESS</span>
+          <p>Assigned to employee. Active investigation. Admin bridges all communication.</p>
+        </div>
+        <div class="status-stage">
+          <div class="s-label">Status 3</div>
+          <span class="badge badge-red">DISPUTE</span>
+          <p>Employee confirmed refund needed. Ticket moves to Transaction Dispute module for Admin approval.</p>
+        </div>
+        <div class="status-stage">
+          <div class="s-label">Status 4</div>
+          <span class="badge badge-green">CLOSED</span>
+          <p>Final state. Resolved without refund, or dispute approved/rejected. Audit trail preserved.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════ TAB 2: RETAILER TICKET RAISE ═══════════ -->
+<div class="tab-panel" id="tab-retailer-ticket">
+<div class="content">
+
+  <div class="card">
+    <div class="section-intro">
+      <div class="section-intro-icon" style="background:var(--green-soft);color:var(--green);">🏪</div>
+      <div>
+        <h2>Retailer: How to raise a support ticket</h2>
+        <p>All tickets originate from the Transaction Report. The retailer must verify the transaction status first — only a SUCCESSFUL transaction with a service delivery issue can have a ticket raised. The Raise Ticket button appears inline on qualifying transaction rows.</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <!-- transaction gate -->
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Step 1 — Transaction Status Gate</h3>
+      <table class="tbl" style="margin-bottom:1rem;">
+        <thead><tr><th>Status</th><th>Meaning</th><th>Can raise ticket?</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><span class="badge badge-green">SUCCESSFUL</span></td>
+            <td>Transaction completed. Debit confirmed. Service may not have reflected.</td>
+            <td><strong style="color:var(--green);">Yes — Raise Ticket shown</strong></td>
+            <td>Click Raise Ticket on that transaction row</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-amber">PENDING</span></td>
+            <td>Still processing. Outcome unknown.</td>
+            <td><span style="color:var(--red);">No</span></td>
+            <td>Wait for final status</td>
+          </tr>
+          <tr>
+            <td><span class="badge badge-red">FAILED</span></td>
+            <td>Transaction failed. No charge applied.</td>
+            <td><span style="color:var(--red);">No</span></td>
+            <td>Inform customer. No ticket needed.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- ticket form -->
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Step 2 — Fill Ticket Form</h3>
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <table class="tbl">
+          <thead><tr><th>Field</th><th>Details</th></tr></thead>
+          <tbody>
+            <tr><td>Subject</td><td>Short summary — e.g. "Wallet deducted but recharge not reflected"</td></tr>
+            <tr><td>Description</td><td>Full issue context for the support team</td></tr>
+            <tr><td>Attachments</td><td>Up to 3 files (PNG, JPG, PDF, XML)</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <div class="callout callout-ok" style="margin-bottom:8px;">
+            <span class="callout-icon">✓</span>
+            <div>Transaction No, Service Type, and Date are auto-filled from the transaction row — no manual entry needed.</div>
+          </div>
+          <div class="callout callout-info">
+            <span class="callout-icon">ℹ</span>
+            <div>Once submitted, the Raise Ticket button for that transaction is disabled — duplicate tickets cannot be raised for the same transaction.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- after submission -->
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Step 3 — Track in Support Desk</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--green);border-color:var(--green);">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Ticket created — status OPEN</h4>
+            <p>Appears in <span class="mod-link">Support Desk → Ticket & Support</span>. Unique ticket number generated. Admin notified automatically.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--green);border-color:var(--green);">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Monitor status in Ticket & Support</h4>
+            <p>Status moves: <span class="badge badge-blue">OPEN</span> → <span class="badge badge-amber">IN PROGRESS</span> → <span class="badge badge-red">DISPUTE</span> or <span class="badge badge-green">CLOSED</span></p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--green);border-color:var(--green);">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Communicate through ticket chat</h4>
+            <p>Add clarifications, respond to queries from admin in the ticket chat thread. Keep messages concise with transaction references.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--green);border-color:var(--green);">4</div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>If ticket goes to DISPUTE — track in Dispute Report</h4>
+            <p>Check final verdict (Approved / Rejected) and refund credit details in <span class="mod-link">Refunds & Disputes → Transaction Dispute Report</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- diagram -->
+      <div class="diagram-wrap" style="margin-top:1rem;">
+        <div class="diagram-toolbar">
+          <span class="diagram-title">Retailer ticket raise flow</span>
+          <div class="diagram-btns">
+            <span class="zoom-label" id="zl-rt">100%</span>
+            <button class="dbtn" onclick="dZoom('rt',-0.2)">−</button>
+            <button class="dbtn" onclick="dZoom('rt',0.2)">+</button>
+            <button class="dbtn" onclick="dReset('rt')">Reset</button>
+            <button class="dbtn" onclick="dFS('rt','Retailer: Ticket Raise Flow')">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" id="dscroll-rt">
+          <div class="mermaid-out" id="dout-rt">
+            <div class="mermaid" id="mmd-rt">
+</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAB 3: ADMIN FLOW ═══════════ -->
+<div class="tab-panel" id="tab-admin-flow">
+<div class="content">
+
+  <div class="card">
+    <div class="section-intro">
+      <div class="section-intro-icon" style="background:var(--blue-soft);color:var(--blue);">👤</div>
+      <div>
+        <h2>Admin: Assignment, reassignment & communication</h2>
+        <p>Admin manages the full ticket queue, assigns tickets to employees, and acts as the only communication bridge between retailer and employee. Two modules handle this: Assign Ticket (bulk/daily queue) and Ticket Management (individual control, chat, reassignment).</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="path-split" style="margin-bottom:1rem;">
+        <div class="path-box" style="border-color:var(--blue-mid);background:var(--blue-soft);">
+          <h4 style="color:var(--blue);">📦 Assign Ticket <small style="font-weight:400;font-size:10px;">(Bulk daily queue)</small></h4>
+          <p style="color:var(--ink-2);">Shows only <span class="badge badge-blue">OPEN</span> tickets. Select employee + priority (Low/Medium/High), then select one or many tickets and assign in one action. Best practice: assign service-wise (all Recharge tickets to one employee, BBPS to another).</p>
+        </div>
+        <div class="path-box" style="border-color:var(--amber-mid);background:var(--amber-soft);">
+          <h4 style="color:var(--amber);">⚙️ Ticket Management <small style="font-weight:400;font-size:10px;">(Individual control)</small></h4>
+          <p style="color:var(--ink-2);">Shows all statuses. Used for: individual assign/reassign, chat with retailer and employee separately, filter by ticket number/service/status/date. Reassign button turns red when ticket already has an assignee.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Admin Step-by-Step</h3>
+      <div class="steps">
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--blue);border-color:var(--blue);">1</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-admin badge">Admin</div>
+            <h4>Check the incoming ticket queue</h4>
+            <p>Open <span class="mod-link">Support Desk → Ticket Management</span>. Filter by Status = OPEN to see unassigned tickets. Or go to <span class="mod-link">Support Desk → Assign Ticket</span> for bulk assignment.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--blue);border-color:var(--blue);">2</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-admin badge">Admin</div>
+            <h4>Review ticket details</h4>
+            <p>Check subject, service type, retailer, attachments, and creation date. Confirm this is the right department before assigning.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--blue);border-color:var(--blue);">3</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-admin badge">Admin</div>
+            <h4>Assign to employee — status becomes IN PROGRESS</h4>
+            <p>Select Department + Employee. Click Assign (green if unassigned) or Reassign (red if already assigned). Employee receives the ticket.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--blue);border-color:var(--blue);">4</div>
+            <div class="step-line"></div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-admin badge">Admin</div>
+            <h4>Use Action → Chat to bridge communication</h4>
+            <p>Chat separately with the Retailer tab and the Employee tab. Collect details from retailer, share with employee. Collect investigation results from employee, relay to retailer. Never let the two sides contact directly.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left">
+            <div class="step-num" style="color:var(--blue);border-color:var(--blue);">5</div>
+          </div>
+          <div class="step-body">
+            <div class="who chip-admin badge">Admin</div>
+            <h4>Close or route to dispute</h4>
+            <p>If employee confirms resolved → Admin closes ticket (Status CLOSED). If employee marks DISPUTE → ticket moves to <span class="mod-link">Refunds & Disputes → Transaction Dispute</span> for Admin to approve or reject.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn" style="margin-top:1rem;">
+        <span class="callout-icon">⚠</span>
+        <div><strong>Key rule:</strong> Always add a closure note before marking CLOSED — what was checked, the final outcome. This prevents repeat tickets and keeps the audit trail clean.</div>
+      </div>
+
+      <!-- diagram -->
+      <div class="diagram-wrap" style="margin-top:1rem;">
+        <div class="diagram-toolbar">
+          <span class="diagram-title">Admin assignment and communication flow</span>
+          <div class="diagram-btns">
+            <span class="zoom-label" id="zl-af">100%</span>
+            <button class="dbtn" onclick="dZoom('af',-0.2)">−</button>
+            <button class="dbtn" onclick="dZoom('af',0.2)">+</button>
+            <button class="dbtn" onclick="dReset('af')">Reset</button>
+            <button class="dbtn" onclick="dFS('af','Admin: Assignment & Communication Flow')">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" id="dscroll-af">
+          <div class="mermaid-out" id="dout-af">
+            <div class="mermaid" id="mmd-af">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAB 4: EMPLOYEE FLOW ═══════════ -->
+<div class="tab-panel" id="tab-employee-flow">
+<div class="content">
+
+  <div class="card">
+    <div class="section-intro">
+      <div class="section-intro-icon" style="background:var(--amber-soft);color:var(--amber);">⚙️</div>
+      <div>
+        <h2>Employee: Investigation & resolution paths</h2>
+        <p>Once assigned, the employee views the full ticket — subject, description, attachments, and the complete transaction record. Three resolution paths exist. The employee communicates only through Admin, never directly with the retailer.</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">What the Employee Can See</h3>
+      <table class="tbl" style="margin-bottom:1rem;">
+        <thead><tr><th>Section</th><th>Details available</th></tr></thead>
+        <tbody>
+          <tr><td>Ticket Details</td><td>Subject, Description, Attachments, Priority, Status, Created Date, Retailer info</td></tr>
+          <tr><td>Transaction Details</td><td>Transaction ID, Date/Time, Service Type, Amount, Transfer From/To, Status History</td></tr>
+          <tr><td>Chat (via Admin)</td><td>All messages from admin. Employee replies to admin only — not to retailer directly.</td></tr>
+          <tr><td>Previous attempts</td><td>Any prior resolution attempts or notes from earlier assignments</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Three Resolution Paths</h3>
+      <div class="outcomes">
+        <div class="outcome" style="border-top:3px solid var(--green);">
+          <h4 style="color:var(--green);">✓ Path A — Resolved</h4>
+          <p>Service confirmed delivered, or issue clarified. Employee updates admin via chat. Admin closes the ticket.<br><br><strong>Status → CLOSED</strong></p>
+          <div style="margin-top:8px;"><span class="badge badge-green">Final</span></div>
+        </div>
+        <div class="outcome" style="border-top:3px solid var(--red);">
+          <h4 style="color:var(--red);">⚠ Path B — Dispute / Refund</h4>
+          <p>Transaction successful but service genuinely not received. Refund warranted. Employee marks DISPUTE with clear remarks explaining why.<br><br><strong>Status → DISPUTE</strong> → moves to Admin approval</p>
+          <div style="margin-top:8px;"><span class="badge badge-red">Escalated</span></div>
+        </div>
+        <div class="outcome" style="border-top:3px solid var(--amber);">
+          <h4 style="color:var(--amber);">🔀 Path C — Wrong Department</h4>
+          <p>Ticket was assigned to the wrong employee or department. Inform admin. Admin will reassign to the correct team.<br><br><strong>Status stays IN PROGRESS</strong> under new employee</p>
+          <div style="margin-top:8px;"><span class="badge badge-amber">Reassigned</span></div>
+        </div>
+      </div>
+
+      <div class="callout callout-warn">
+        <span class="callout-icon">⚠</span>
+        <div><strong>Dispute remarks are critical:</strong> When marking a ticket as DISPUTE, the employee's remarks must clearly state what was verified and why a refund is warranted. Admin relies on these remarks to make the approve/reject decision.</div>
+      </div>
+
+      <!-- diagram -->
+      <div class="diagram-wrap" style="margin-top:1rem;">
+        <div class="diagram-toolbar">
+          <span class="diagram-title">Employee investigation paths</span>
+          <div class="diagram-btns">
+            <span class="zoom-label" id="zl-ef">100%</span>
+            <button class="dbtn" onclick="dZoom('ef',-0.2)">−</button>
+            <button class="dbtn" onclick="dZoom('ef',0.2)">+</button>
+            <button class="dbtn" onclick="dReset('ef')">Reset</button>
+            <button class="dbtn" onclick="dFS('ef','Employee: Investigation & Resolution Paths')">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" id="dscroll-ef">
+          <div class="mermaid-out" id="dout-ef">
+            <div class="mermaid" id="mmd-ef">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAB 5: TRANSACTION DISPUTE ═══════════ -->
+<div class="tab-panel" id="tab-dispute-tx">
+<div class="content">
+
+  <div class="card">
+    <div class="section-intro">
+      <div class="section-intro-icon" style="background:var(--red-soft);color:var(--red);">⚖</div>
+      <div>
+        <h2>Transaction Dispute — Admin approval workspace</h2>
+        <p>Tickets marked DISPUTE by the employee appear in <span class="mod-link">Refunds & Disputes → Transaction Dispute</span>. This is the Admin's final decision workspace. Only DISPUTE status tickets appear here — Open/In Progress tickets remain in Ticket Management.</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">How a Dispute Reaches This Module</h3>
+      <div class="steps" style="margin-bottom:1rem;">
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--green);border-color:var(--green);">1</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Raises ticket from Transaction Report</h4>
+            <p>Example: recharge successful on their side, but customer says it didn't reflect. Retailer raises ticket with SUCCESSFUL transaction.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--blue);border-color:var(--blue);">2</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="who chip-admin badge">Admin</div>
+            <h4>Assigns ticket to employee</h4>
+            <p>Status changes to IN PROGRESS. Employee investigates the operator/provider response.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--amber);border-color:var(--amber);">3</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="who chip-employee badge">Employee</div>
+            <h4>Confirms refund is warranted — marks DISPUTE</h4>
+            <p>Employee adds remarks explaining why refund is needed. Status changes from IN PROGRESS → DISPUTE.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--blue);border-color:var(--blue);">4</div></div>
+          <div class="step-body">
+            <div class="who chip-admin badge">Admin</div>
+            <h4>Reviews and approves or rejects</h4>
+            <p>Ticket appears in Transaction Dispute. Admin opens the Approve form, reviews all details, enters remarks, and submits final decision.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- approval form -->
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">What Admin Sees in the Approve Form</h3>
+      <table class="tbl" style="margin-bottom:1rem;">
+        <thead><tr><th>Section</th><th>Contents</th></tr></thead>
+        <tbody>
+          <tr><td>Ticket Details</td><td>Complaint ID, Ticket No, Service Name, Subject, Description, Priority, Status, Created On, Retailer Details, Transaction No, Assigned Employee</td></tr>
+          <tr><td>Transaction Details</td><td>Date, Transfer Amount, Transfer From/To, Actual Amount, Service Charge, Retailer Commission, GST, Total Amount, <strong>Refundable Amount</strong></td></tr>
+          <tr><td>Take Action</td><td>Status dropdown (Approve / Reject) + Remarks field (mandatory) + Submit button</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="callout callout-ok">
+          <span class="callout-icon">✓</span>
+          <div><strong>Approve</strong> — when verification confirms service was not received and refund is eligible. Refundable Amount is credited to retailer wallet. Add clear admin remarks for audit.</div>
+        </div>
+        <div class="callout callout-danger">
+          <span class="callout-icon">✕</span>
+          <div><strong>Reject</strong> — when service was confirmed delivered or transaction is ineligible. Must include clear reason in remarks. Ticket moves to CLOSED.</div>
+        </div>
+      </div>
+
+      <div class="callout callout-info" style="margin-top:0.5rem;">
+        <span class="callout-icon">ℹ</span>
+        <div><strong>Final record:</strong> Admin's decision and remarks are permanently stored in <span class="mod-link">Refunds & Disputes → Transactional Dispute Report</span>. The same verdict is visible to the retailer. This cannot be undone.</div>
+      </div>
+
+      <!-- diagram -->
+      <div class="diagram-wrap" style="margin-top:1rem;">
+        <div class="diagram-toolbar">
+          <span class="diagram-title">Transaction dispute approval flow</span>
+          <div class="diagram-btns">
+            <span class="zoom-label" id="zl-dt">100%</span>
+            <button class="dbtn" onclick="dZoom('dt',-0.2)">−</button>
+            <button class="dbtn" onclick="dZoom('dt',0.2)">+</button>
+            <button class="dbtn" onclick="dReset('dt')">Reset</button>
+            <button class="dbtn" onclick="dFS('dt','Transaction Dispute Approval Flow')">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" id="dscroll-dt">
+          <div class="mermaid-out" id="dout-dt">
+            <div class="mermaid" id="mmd-dt">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAB 6: TRAVEL CANCELLATION ═══════════ -->
+<div class="tab-panel" id="tab-dispute-cancel">
+<div class="content">
+
+  <div class="card">
+    <div class="section-intro">
+      <div class="section-intro-icon" style="background:var(--purple-soft);color:var(--purple);">✈</div>
+      <div>
+        <h2>Travel Cancellation Dispute — Bus / Flight / Train</h2>
+        <p>Travel cancellations follow a separate track from transaction disputes. Initiated directly by the retailer from My Booking History — no support ticket needed. The request goes straight to Admin for approval or rejection. Final record in Cancel Dispute Report.</p>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Retailer: How to initiate cancellation</h3>
+      <div class="steps" style="margin-bottom:1rem;">
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--green);border-color:var(--green);">1</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Open Report → My Booking History → Upcoming tab</h4>
+            <p>Select the service: Flight, Bus, Hotel, or Train. Find the booking you need to cancel.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--green);border-color:var(--green);">2</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Check if Cancel button is available</h4>
+            <p>If Cancel is not shown → booking is non-cancellable per supplier policy. No refund possible. If shown → proceed.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--green);border-color:var(--green);">3</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Review refund preview before confirming</h4>
+            <p>System shows: Refundable Amount − Cancellation Charges − Service Charge − GST = <strong>Net Refund</strong>. Review this breakup carefully before confirming.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--green);border-color:var(--green);">4</div><div class="step-line"></div></div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Confirm cancellation — request enters Admin queue</h4>
+            <p>Request appears in <span class="mod-link">Refunds & Disputes → Cancellation Dispute</span> for Admin to approve or reject.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-left"><div class="step-num" style="color:var(--green);border-color:var(--green);">5</div></div>
+          <div class="step-body">
+            <div class="who chip-retailer badge">Retailer</div>
+            <h4>Track status in Cancel Dispute Report</h4>
+            <p>Status values: <span class="badge badge-amber">Initiated</span> (processing) · <span class="badge badge-green">Completed</span> (refund done) · <span class="badge badge-red">Rejected</span> (denied with admin remarks)</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- refund calc table -->
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Refund Calculation Breakdown</h3>
+      <table class="tbl" style="margin-bottom:1rem;">
+        <thead><tr><th>Component</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>Original Fare</td><td>Full booking amount paid at time of booking</td></tr>
+          <tr><td>Operator/Airline cancellation charge</td><td>As per vendor/operator policy — varies by route and timing of cancellation</td></tr>
+          <tr><td>Service charge</td><td>Platform fee, if applicable to the booking</td></tr>
+          <tr><td>GST</td><td>Tax on applicable charges</td></tr>
+          <tr><td>Admin cancellation charge</td><td>If configured in User Setting → Settings. Set and managed by Admin.</td></tr>
+          <tr><td style="color:var(--green);"><strong>Final Refund Amount</strong></td><td>What gets credited to retailer wallet after all deductions. This is what Admin approves.</td></tr>
+        </tbody>
+      </table>
+
+      <!-- admin side -->
+      <h3 style="font-size:12px;font-weight:700;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:10px;">Admin: What to verify before deciding</h3>
+      <div class="grid-2" style="margin-bottom:1rem;">
+        <table class="tbl">
+          <thead><tr><th>Check</th><th>Field</th></tr></thead>
+          <tbody>
+            <tr><td>Identity</td><td>Booking Ref and PNR match the right booking</td></tr>
+            <tr><td>Journey</td><td>From/To route and Travel Date are correct</td></tr>
+            <tr><td>Financials</td><td>Fare, Refund Amount, Service Charge, GST breakup</td></tr>
+            <tr><td>Final amount</td><td>Final Refund Amount — confirm carefully before approving</td></tr>
+            <tr><td>Remarks</td><td>Enter clear admin remark — mandatory for rejection, recommended for approval</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <div class="callout callout-ok" style="margin-bottom:8px;">
+            <span class="callout-icon">✓</span>
+            <div><strong>Approve:</strong> Confirms the final refund amount. Closes the request as Approved. Visible in Cancel Dispute Report.</div>
+          </div>
+          <div class="callout callout-danger">
+            <span class="callout-icon">✕</span>
+            <div><strong>Reject:</strong> Denies the request. Add a clear reason in remarks. Example: "Rejected — non-refundable fare class per operator policy."</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- diagram -->
+      <div class="diagram-wrap" style="margin-top:0.5rem;">
+        <div class="diagram-toolbar">
+          <span class="diagram-title">Travel cancellation dispute flow</span>
+          <div class="diagram-btns">
+            <span class="zoom-label" id="zl-tc">100%</span>
+            <button class="dbtn" onclick="dZoom('tc',-0.2)">−</button>
+            <button class="dbtn" onclick="dZoom('tc',0.2)">+</button>
+            <button class="dbtn" onclick="dReset('tc')">Reset</button>
+            <button class="dbtn" onclick="dFS('tc','Travel Cancellation Dispute Flow')">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" id="dscroll-tc">
+          <div class="mermaid-out" id="dout-tc">
+            <div class="mermaid" id="mmd-tc">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ═══════════ TAB 7: FULL DIAGRAM ═══════════ -->
+<div class="tab-panel" id="tab-full-diagram">
+<div class="content">
+
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--blue-soft);color:var(--blue);">⬡</div>
+      <h2>Complete End-to-End Flow — All Roles & Both Dispute Types</h2>
+    </div>
+    <div class="card-body" style="padding:0;">
+
+      <div class="legend" style="margin:1rem 1.25rem 0;">
+        <div class="legend-item"><div class="l-dot" style="background:#0d7c52;"></div> Retailer</div>
+        <div class="legend-item"><div class="l-dot" style="background:#2756d4;"></div> Admin</div>
+        <div class="legend-item"><div class="l-dot" style="background:#a8600a;"></div> Employee</div>
+        <div class="legend-item"><div class="l-dot" style="background:#5b35c4;"></div> System / Automated</div>
+        <div class="legend-item"><div class="l-dot" style="background:#6b6e80;"></div> Decision point</div>
+        <div class="legend-item"><div class="l-dot" style="background:#b91c1c;"></div> Stop / Rejection</div>
+      </div>
+
+      <div class="diagram-wrap" style="margin:1rem;">
+        <div class="diagram-toolbar">
+          <span class="diagram-title">Full system — both ticket types + both dispute types</span>
+          <div class="diagram-btns">
+            <span class="zoom-label" id="zl-fd">60%</span>
+            <button class="dbtn" onclick="dZoom('fd',-0.1)">−</button>
+            <button class="dbtn" onclick="dZoom('fd',0.1)">+</button>
+            <button class="dbtn" onclick="dReset('fd')">Reset</button>
+            <button class="dbtn" onclick="dFS('fd','Complete End-to-End Flow')">⛶ Fullscreen</button>
+          </div>
+        </div>
+        <div class="diagram-scroll" id="dscroll-fd" style="max-height:700px;">
+          <div class="mermaid-out" id="dout-fd" style="transform:scale(0.6);transform-origin:0 0;">
+            <div class="mermaid" id="mmd-fd">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- module map -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon" style="background:var(--surface);color:var(--ink-3);">⊞</div>
+      <h2>Module Reference Map</h2>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <table class="tbl">
+        <thead><tr><th>Role</th><th>Module</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge badge-green">Retailer</span></td><td><span class="mod-link">Report → Transaction Report</span></td><td>Verify transaction, raise ticket</td></tr>
+          <tr><td><span class="badge badge-green">Retailer</span></td><td><span class="mod-link">Report → My Booking History</span></td><td>View bookings, initiate travel cancellation</td></tr>
+          <tr><td><span class="badge badge-green">Retailer</span></td><td><span class="mod-link">Support Desk → Ticket & Support</span></td><td>Track ticket status, chat with admin</td></tr>
+          <tr><td><span class="badge badge-green">Retailer</span></td><td><span class="mod-link">Refunds & Disputes → Transaction Dispute Report</span></td><td>View dispute outcome, verify refund credit</td></tr>
+          <tr><td><span class="badge badge-green">Retailer</span></td><td><span class="mod-link">Refunds & Disputes → Cancel Dispute Report</span></td><td>Track cancellation status and admin remarks</td></tr>
+          <tr><td><span class="badge badge-blue">Admin</span></td><td><span class="mod-link">Support Desk → Ticket Management</span></td><td>Track, assign/reassign, chat, full lifecycle</td></tr>
+          <tr><td><span class="badge badge-blue">Admin</span></td><td><span class="mod-link">Support Desk → Assign Ticket</span></td><td>Bulk assign OPEN tickets to employees</td></tr>
+          <tr><td><span class="badge badge-blue">Admin</span></td><td><span class="mod-link">Refunds & Disputes → Transaction Dispute</span></td><td>Approve or reject transaction refund disputes</td></tr>
+          <tr><td><span class="badge badge-blue">Admin</span></td><td><span class="mod-link">Refunds & Disputes → Cancellation Dispute</span></td><td>Approve or reject travel cancellation refunds</td></tr>
+          <tr><td><span class="badge badge-blue">Admin</span></td><td><span class="mod-link">Report → Transaction Report</span></td><td>Retailer-wise transaction history and deposit audit</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- FULLSCREEN OVERLAY -->
+<div id="fs-overlay">
+  <div class="fs-toolbar">
+    <span class="fs-title" id="fs-title">Flow Diagram</span>
+    <div class="fs-btns">
+      <span class="zoom-label" id="zl-fs">100%</span>
+      <button class="dbtn" onclick="dZoom('fs',-0.1)">−</button>
+      <button class="dbtn" onclick="dZoom('fs',0.1)">+</button>
+      <button class="dbtn" onclick="dReset('fs')">Reset</button>
+      <button class="dbtn" onclick="closeFS()" style="background:var(--red);color:#fff;border-color:var(--red);">✕ Close</button>
+    </div>
+  </div>
+  <div class="fs-scroll" id="fs-scroll">
+    <div id="fs-output"></div>
+  </div>
+  
+</div>
+
+<script>
+mermaid.initialize({
+  startOnLoad:false,
+  theme:'base',
+  themeVariables:{
+    background:'#ffffff',
+    primaryColor:'#eef2fc',
+    primaryTextColor:'#2756d4',
+    primaryBorderColor:'#2756d4',
+    lineColor:'#9b9eae',
+    secondaryColor:'#e8f7f1',
+    tertiaryColor:'#fdf3e4',
+    edgeLabelBackground:'#f7f8fa',
+    fontSize:'13px',
+    fontFamily:"'Sora',system-ui,sans-serif"
+  },
+  flowchart:{useMaxWidth:false,htmlLabels:true,curve:'basis'}
+});
+
+// scales per key
+const scales={ov:1,rt:1,af:1,ef:1,dt:1,tc:1,fd:0.6,fs:1};
+
+// diagrams
+const DIAGRAM_SOURCES = {
+    "ov" : `flowchart TD
+            classDef R fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:1.5px
+            classDef A fill:#eef2fc,stroke:#2756d4,color:#2756d4,stroke-width:1.5px
+            classDef E fill:#fdf3e4,stroke:#a8600a,color:#a8600a,stroke-width:1.5px
+            classDef SYS fill:#f1eeff,stroke:#5b35c4,color:#5b35c4,stroke-width:1.5px
+            classDef END2 fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:2px
+            classDef STOP fill:#fef2f2,stroke:#b91c1c,color:#b91c1c,stroke-width:1.5px
+            classDef DEC fill:#f7f8fa,stroke:#6b6e80,color:#1a1c23,stroke-width:1.5px
+
+            T1[Customer reports issue to retailer]:::R
+            T2[Retailer opens Transaction Report]:::R
+            T3{Transaction status?}:::DEC
+            T4[PENDING or FAILED — no ticket\nInform customer]:::STOP
+            T5[SUCCESSFUL — Raise Ticket button shown]:::R
+            T6[Fill ticket form\nSubject + Description + Attachments]:::R
+            T7[System creates ticket\nUnique ID — Status OPEN — Notifies Admin]:::SYS
+            T8[Admin assigns to employee\nAssign Ticket module — sets priority]:::A
+            T9[Status → IN PROGRESS\nEmployee receives ticket]:::E
+            T10[Employee investigates\nFull transaction + ticket details]:::E
+            T11{Employee decision?}:::DEC
+            T12[Issue confirmed resolved]:::E
+            T13[Wrong department — forward]:::E
+            T14[Refund needed — mark DISPUTE]:::E
+            T15[Admin closes ticket\nStatus CLOSED]:::END2
+            T16[Admin reviews dispute\nRefunds → Transaction Dispute]:::A
+            T17{Admin decision?}:::DEC
+            T18[APPROVE — refund credited to wallet\nStatus CLOSED]:::END2
+            T19[REJECT — dispute closed\nStatus CLOSED]:::STOP
+
+            T1-->T2-->T3
+            T3-->|Successful|T5-->T6-->T7-->T8-->T9-->T10-->T11
+            T3-->|Pending/Failed|T4
+            T11-->|Resolved|T12-->T15
+            T11-->|Wrong dept|T13-->T9
+            T11-->|Dispute|T14-->T16-->T17
+            T17-->|Approve|T18
+            T17-->|Reject|T19`,
+    "rt" : `flowchart LR
+            classDef R fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:1.5px
+            classDef SYS fill:#f1eeff,stroke:#5b35c4,color:#5b35c4,stroke-width:1.5px
+            classDef STOP fill:#fef2f2,stroke:#b91c1c,color:#b91c1c,stroke-width:1.5px
+            classDef DEC fill:#f7f8fa,stroke:#6b6e80,color:#1a1c23,stroke-width:1.5px
+            classDef END2 fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:2px
+
+            C1[Customer reports\nservice issue]:::R
+            C2[Retailer opens\nTransaction Report]:::R
+            C3{Transaction\nstatus?}:::DEC
+            C4[Pending or Failed\nNo ticket raised\nInform customer]:::STOP
+            C5[Successful\nRaise Ticket button shown]:::R
+            C6[Click Raise Ticket]:::R
+            C7[Fill form\nSubject + Description\n+ Attachments]:::R
+            C8[Submit ticket]:::R
+            C9[System creates ticket\nUnique ID generated\nAdmin notified\nStatus OPEN]:::SYS
+            C10[Ticket appears in\nSupport Desk\nTicket & Support]:::END2
+
+            C1-->C2-->C3
+            C3-->|Successful|C5-->C6-->C7-->C8-->C9-->C10
+            C3-->|Pending/Failed|C4`,
+    "af" : `flowchart TD
+            classDef A fill:#eef2fc,stroke:#2756d4,color:#2756d4,stroke-width:1.5px
+            classDef E fill:#fdf3e4,stroke:#a8600a,color:#a8600a,stroke-width:1.5px
+            classDef SYS fill:#f1eeff,stroke:#5b35c4,color:#5b35c4,stroke-width:1.5px
+            classDef END2 fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:2px
+            classDef DEC fill:#f7f8fa,stroke:#6b6e80,color:#1a1c23,stroke-width:1.5px
+
+            A1[Ticket arrives — Status OPEN]:::SYS
+            A2[Admin uses Assign Ticket\nbulk assignment or\nTicket Management individual]:::A
+            A3[Select Department + Employee\nSet Priority Low Medium High]:::A
+            A4[Status → IN PROGRESS\nEmployee receives ticket]:::E
+            A5[Admin chats with Retailer\nCollects issue details]:::A
+            A6[Admin chats with Employee\nShares context — requests findings]:::A
+            A7[Employee investigates\nUpdates Admin via chat]:::E
+            A8{Outcome from Employee}:::DEC
+            A9[Resolved — close ticket\nStatus CLOSED]:::END2
+            A10[Wrong department\nAdmin reassigns]:::A
+            A11[Dispute needed\nRoute to Transaction Dispute]:::A
+
+            A1-->A2-->A3-->A4
+            A4-->A5
+            A4-->A6
+            A6-->A7-->A8
+            A8-->|Resolved|A9
+            A8-->|Wrong dept|A10-->A4
+            A8-->|Dispute|A11`,
+    "ef" : `flowchart TD
+            classDef A fill:#eef2fc,stroke:#2756d4,color:#2756d4,stroke-width:1.5px
+            classDef E fill:#fdf3e4,stroke:#a8600a,color:#a8600a,stroke-width:1.5px
+            classDef END2 fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:2px
+            classDef STOP fill:#fef2f2,stroke:#b91c1c,color:#b91c1c,stroke-width:1.5px
+            classDef DEC fill:#f7f8fa,stroke:#6b6e80,color:#1a1c23,stroke-width:1.5px
+
+            E1[Employee receives assigned ticket\nStatus IN PROGRESS]:::E
+            E2[Review transaction details\nService type + amount + operator response]:::E
+            E3[Communicate via Admin chat\nUpdate admin on findings]:::E
+            E4{What is the outcome?}:::DEC
+            E5[Service confirmed delivered\nOr issue is clarified]:::E
+            E6[Refund genuinely needed\nService not received]:::E
+            E7[Wrong department]:::E
+            E8[Admin closes ticket\nStatus CLOSED]:::END2
+            E9[Mark DISPUTE\nAdd clear refund remarks]:::STOP
+            E10[Appears in Admin\nTransaction Dispute module]:::A
+            E11[Admin reassigns\nto correct team]:::A
+            E12[Reinvestigation\nby new employee]:::E
+
+            E1-->E2-->E3-->E4
+            E4-->|Resolved|E5-->E8
+            E4-->|Dispute refund|E6-->E9-->E10
+            E4-->|Wrong dept|E7-->E11-->E12`,
+    "dt" : `flowchart LR
+            classDef A fill:#eef2fc,stroke:#2756d4,color:#2756d4,stroke-width:1.5px
+            classDef E fill:#fdf3e4,stroke:#a8600a,color:#a8600a,stroke-width:1.5px
+            classDef R fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:1.5px
+            classDef END2 fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:2px
+            classDef STOP fill:#fef2f2,stroke:#b91c1c,color:#b91c1c,stroke-width:1.5px
+            classDef DEC fill:#f7f8fa,stroke:#6b6e80,color:#1a1c23,stroke-width:1.5px
+            classDef SYS fill:#f1eeff,stroke:#5b35c4,color:#5b35c4,stroke-width:1.5px
+
+            D1[Ticket status\nDISPUTE]:::SYS
+            D2[Appears in Admin\nTransaction Dispute module]:::A
+            D3[Admin opens Approve form\nReviews ticket + transaction\n+ employee remarks]:::A
+            D4[Admin enters remarks]:::A
+            D5{Admin decision?}:::DEC
+            D6[APPROVE\nRefund credited\nto retailer wallet]:::END2
+            D7[REJECT\nDispute closed\nwith remarks]:::STOP
+            D8[Final record saved\nTransaction Dispute Report]:::SYS
+            D9[Verdict visible\nto Retailer]:::R
+
+            D1-->D2-->D3-->D4-->D5
+            D5-->|Approve|D6-->D8-->D9
+            D5-->|Reject|D7-->D8-->D9`,
+    "tc" : `flowchart TD
+            classDef R fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:1.5px
+            classDef A fill:#eef2fc,stroke:#2756d4,color:#2756d4,stroke-width:1.5px
+            classDef SYS fill:#f1eeff,stroke:#5b35c4,color:#5b35c4,stroke-width:1.5px
+            classDef END2 fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:2px
+            classDef STOP fill:#fef2f2,stroke:#b91c1c,color:#b91c1c,stroke-width:1.5px
+            classDef DEC fill:#f7f8fa,stroke:#6b6e80,color:#1a1c23,stroke-width:1.5px
+
+            T1[Customer requests cancellation]:::R
+            T2[Retailer opens My Booking History\nUpcoming tab — select booking]:::R
+            T3{Cancel button\navailable?}:::DEC
+            T4[Non-cancellable\nNo refund applicable]:::STOP
+            T5[System shows refund preview\nCharges + Net Refund amount]:::SYS
+            T6[Retailer reviews and\nconfirms cancellation]:::R
+            T7[Request enters Admin queue\nCancellation Dispute module]:::SYS
+            T8[Admin opens View\nVerifies Booking Ref + PNR\nRoute + Refund breakup]:::A
+            T9{Admin decision?}:::DEC
+            T10[APPROVE\nFinal refund confirmed\nRequest closed Approved]:::END2
+            T11[REJECT\nClear remark required\nRequest closed Rejected]:::STOP
+            T12[Final record in\nCancel Dispute Report\nRetailer sees verdict]:::SYS
+
+            T1-->T2-->T3
+            T3-->|Yes|T5-->T6-->T7-->T8-->T9
+            T3-->|No|T4
+            T9-->|Approve|T10-->T12
+            T9-->|Reject|T11-->T12`,
+    "fd" : `flowchart TD
+            classDef R fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:1.5px
+            classDef A fill:#eef2fc,stroke:#2756d4,color:#2756d4,stroke-width:1.5px
+            classDef E fill:#fdf3e4,stroke:#a8600a,color:#a8600a,stroke-width:1.5px
+            classDef SYS fill:#f1eeff,stroke:#5b35c4,color:#5b35c4,stroke-width:1.5px
+            classDef END2 fill:#e8f7f1,stroke:#0d7c52,color:#0d7c52,stroke-width:2.5px
+            classDef STOP fill:#fef2f2,stroke:#b91c1c,color:#b91c1c,stroke-width:1.5px
+            classDef DEC fill:#f7f8fa,stroke:#6b6e80,color:#1a1c23,stroke-width:1.5px
+
+            ENTRY{Issue type?}:::DEC
+
+            ENTRY-->|Transaction issue|T1
+            ENTRY-->|Travel cancellation|C1
+
+            T1[Customer reports transaction issue\nto Retailer]:::R
+            T1-->T2[Retailer opens Transaction Report]:::R
+            T2-->T3{Transaction status?}:::DEC
+            T3-->|Pending or Failed|T4[No ticket — inform customer]:::STOP
+            T3-->|Successful|T5[Raise Ticket button shown]:::R
+            T5-->T6[Fill form: Subject + Description + Attachments]:::R
+            T6-->T7[System creates ticket\nStatus OPEN — Notifies Admin]:::SYS
+            T7-->T8[Admin assigns to employee\nSet priority]:::A
+            T8-->T9[Status IN PROGRESS\nEmployee receives]:::E
+            T9-->T10[Employee investigates\nFull transaction + ticket details]:::E
+            T10-->T11{Employee outcome?}:::DEC
+            T11-->|Resolved|T12[Update admin — issue confirmed resolved]:::E
+            T12-->T13[Admin closes ticket\nStatus CLOSED]:::END2
+            T11-->|Wrong dept|T14[Admin reassigns to correct team]:::A
+            T14-->T9
+            T11-->|Dispute needed|T15[Employee marks DISPUTE\nAdds refund remarks]:::E
+            T15-->T16[Admin opens Transaction Dispute\nReviews all details]:::A
+            T16-->T17{Admin decision?}:::DEC
+            T17-->|Approve|T18[Refund credited to wallet\nStatus CLOSED]:::END2
+            T17-->|Reject|T19[Dispute rejected with remarks\nStatus CLOSED]:::STOP
+            T18-->T20[Record in Transactional Dispute Report\nVisible to Retailer]:::SYS
+            T19-->T20
+
+            C1[Customer requests travel cancellation]:::R
+            C1-->C2[Retailer opens My Booking History\nUpcoming tab]:::R
+            C2-->C3{Cancel available?}:::DEC
+            C3-->|No|C4[Non-cancellable — no refund]:::STOP
+            C3-->|Yes|C5[System shows refund preview\nFare − Charges = Net Refund]:::SYS
+            C5-->C6[Retailer confirms cancellation]:::R
+            C6-->C7[Request in Admin queue\nCancellation Dispute module]:::SYS
+            C7-->C8[Admin verifies Booking Ref + PNR\nRoute + Refund breakup]:::A
+            C8-->C9{Admin decision?}:::DEC
+            C9-->|Approve|C10[Final refund confirmed\nApproved]:::END2
+            C9-->|Reject|C11[Rejected with clear remarks]:::STOP
+            C10-->C12[Record in Cancel Dispute Report\nRetailer sees verdict]:::SYS
+            C11-->C12`
+};
+
+function getEl(key,suffix){return document.getElementById((suffix?suffix+'-':'')+key);}
+
+function applyScale(key){
+  const s=scales[key];
+  const out=key==='fs'?document.getElementById('fs-output'):document.getElementById('dout-'+key);
+  if(!out)return;
+  out.style.transform=`scale(${s})`;
+  out.style.transformOrigin='0 0';
+  const lbl=document.getElementById('zl-'+key);
+  if(lbl)lbl.textContent=Math.round(s*100)+'%';
+}
+
+function dZoom(key,delta){
+  scales[key]=Math.max(0.2,Math.min(4,scales[key]+delta));
+  applyScale(key);
+}
+
+function dReset(key){
+  scales[key]=key==='fd'?0.6:1;
+  applyScale(key);
+  const scr=key==='fs'?document.getElementById('fs-scroll'):document.getElementById('dscroll-'+key);
+  if(scr){scr.scrollLeft=0;scr.scrollTop=0;}
+}
+
+// drag pan
+function setupDrag(scrollEl){
+  let drag=false,sx=0,sy=0,sl=0,st=0;
+  scrollEl.addEventListener('mousedown',e=>{
+    drag=true;sx=e.clientX;sy=e.clientY;
+    sl=scrollEl.scrollLeft;st=scrollEl.scrollTop;
+    scrollEl.style.cursor='grabbing';
+  });
+  document.addEventListener('mousemove',e=>{
+    if(!drag)return;
+    scrollEl.scrollLeft=sl-(e.clientX-sx);
+    scrollEl.scrollTop=st-(e.clientY-sy);
+  });
+  document.addEventListener('mouseup',()=>{drag=false;scrollEl.style.cursor='grab';});
+  scrollEl.addEventListener('wheel',e=>{
+    if(!e.ctrlKey)return;
+    e.preventDefault();
+    const key=scrollEl.id.replace('dscroll-','').replace('fs-scroll','fs');
+    dZoom(key,e.deltaY<0?0.1:-0.1);
+  },{passive:false});
+}
+
+// fullscreen
+let fsKey='';
+async function dFS(key,title){
+  fsKey=key;
+  document.getElementById('fs-title').textContent=title;
+  document.getElementById('fs-overlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  scales.fs=1;
+  const fsOut=document.getElementById('fs-output');
+  fsOut.innerHTML='<div style="padding:2rem;color:#888;">Rendering...</div>';
+  // clone the mermaid source
+  const src=document.getElementById('mmd-'+key);
+  const str = DIAGRAM_SOURCES[key]
+  if(!src)return;
+  try{
+    const {svg}=await mermaid.render('fs_svg_'+Date.now(),str.trim());
+    fsOut.innerHTML=svg;
+    const svgEl = fsOut.querySelector('svg');
+            if (svgEl) {
+                svgEl.style.margin = 'auto';
+            }
+    applyScale('fs');
+  }catch(e){fsOut.innerHTML='<div style="color:red;padding:2rem;">Error: '+e.message+'</div>';}
+}
+function closeFS(){
+  document.getElementById('fs-overlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFS();});
+
+// tab switching
+function showTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  const names=['overview','retailer-ticket','admin-flow','employee-flow','dispute-tx','dispute-cancel','full-diagram'];
+  const idx=names.indexOf(name);
+  document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+}
+
+// render all mermaid diagrams
+async function renderAll(){
+  const ids=['ov','rt','af','ef','dt','tc','fd'];
+  for(const id of ids){
+    const el=document.getElementById('mmd-'+id);
+    const out=document.getElementById('dout-'+id);
+    const str = DIAGRAM_SOURCES[id]
+    console.log("El", el)
+    if(!el||!out)continue;
+    try{
+        const {svg}=await mermaid.render('svg_'+id+'_'+Date.now(),str.trim());
+        el.innerHTML=svg;
+        const svgEl = document.querySelector('svg');
+            if (svgEl) {
+                svgEl.style.margin = 'auto';
+            }
+        applyScale(id);
+    }catch(e){out.innerHTML='<div style="color:red;padding:1rem;font-size:12px;">Diagram error: '+e.message+'</div>';}
+  }
+  // setup drag on all scroll containers
+  ['ov','rt','af','ef','dt','tc','fd'].forEach(id=>{
+    const scr=document.getElementById('dscroll-'+id);
+    if(scr)setupDrag(scr);
+  });
+  setupDrag(document.getElementById('fs-scroll'));
+}
+
+window.addEventListener('load',renderAll);
+window.showTab=showTab;
+window.dZoom=dZoom;
+window.dReset=dReset;
+window.dFS=dFS;
+window.closeFS=closeFS;
+</script>
+</body>
+</html>
